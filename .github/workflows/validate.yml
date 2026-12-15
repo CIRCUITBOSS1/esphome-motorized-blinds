@@ -1,16 +1,39 @@
-name: Validate ESPHome configs
-on: [push, pull_request]
+name: Validate and build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  validate:
+  build:
+    name: ${{ matrix.config }}
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install esphome
-      - name: Validate
+    strategy:
+      fail-fast: false
+      matrix:
+        config: [blind.yaml, blind-auto.yaml]
+    defaults:
+      run:
         working-directory: esphome
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.13"}
+      - run: pip install esphome
+      - name: Make a secrets.yaml with throwaway values
         run: |
-          cp secrets.example.yaml secrets.yaml
-          esphome config blind.yaml
-          esphome config blind-auto.yaml
+          cat > secrets.yaml <<EOF
+          wifi_ssid: "ci-network"
+          wifi_password: "ci-password"
+          ap_password: "ci-fallback"
+          ota_password: "ci-ota"
+          api_key: "$(openssl rand -base64 32)"
+          EOF
+      - name: Validate
+        run: esphome config ${{ matrix.config }}
+      - name: Build
+        run: esphome compile ${{ matrix.config }}
