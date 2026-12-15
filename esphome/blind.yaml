@@ -2,8 +2,8 @@
 # Manual calibration (Jog + Set Top / Set Bottom). No limit switches needed.
 
 substitutions:
-  name: blind-test
-  friendly_name: Test Blind
+  name: motorized-blind          # device and host name
+  friendly_name: Motorized Blind  # the name Home Assistant shows
   # ULN2003 inputs (IN1..IN4). Change if your wiring differs.
   in1_pin: GPIO0
   in2_pin: GPIO1
