@@ -1,5 +1,10 @@
-esphome/secrets.yaml
-esphome/.esphome/
+# Your Wi-Fi password and keys. Never commit this file.
+secrets.yaml
+
+# ESPHome build output and firmware images
 .esphome/
 *.bin
+
+# Python
 .venv/
+__pycache__/
