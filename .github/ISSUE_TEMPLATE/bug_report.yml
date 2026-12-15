@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please remove Wi-Fi passwords and API keys from anything you paste.
+  - type: dropdown
+    id: config
+    attributes:
+      label: Which config?
+      options:
+        - blind.yaml (manual calibration)
+        - blind-auto.yaml (limit switches)
+        - My own config that includes one of them
+    validations:
+      required: true
+  - type: input
+    id: esphome
+    attributes:
+      label: ESPHome version
+      placeholder: "2026.11.3"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Board, driver and motor
+      placeholder: ESP32-C6 Super Mini, ULN2003, 28BYJ-48 (5 V)
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The output of `esphome logs <your config>` around the problem.
+      render: text
